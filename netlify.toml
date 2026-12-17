@@ -3,4 +3,6 @@
   publish = "website"
   # Only redeploy when the website itself changes. Every production deploy costs
   # credits, so pushes that only touch marketing/ (reels, docs) are skipped.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- website/"
+  # Skip only when we can positively confirm website/ is unchanged. If Netlify has
+  # no usable previous commit (e.g. its build cache was lost), build anyway.
+  ignore = "[ -n \"$CACHED_COMMIT_REF\" ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git cat-file -e \"$CACHED_COMMIT_REF^{commit}\" 2>/dev/null && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- website/"
