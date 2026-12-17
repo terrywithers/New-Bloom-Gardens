@@ -288,7 +288,7 @@ figure { margin: 0; }
 .winter-banner::before, .winter-banner::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 1; pointer-events: none; }
 .winter-banner::before { left: 0; background: linear-gradient(90deg, #2f4a3a, transparent); }
 .winter-banner::after { right: 0; background: linear-gradient(-90deg, #2f4a3a, transparent); }
-.winter-track { display: flex; width: max-content; animation: winter-scroll 38s linear infinite; }
+.winter-track { display: flex; width: max-content; animation: winter-scroll 44s linear infinite; }
 .winter-banner:hover .winter-track, .winter-banner:focus-visible .winter-track { animation-play-state: paused; }
 .winter-run { display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; }
 .winter-run .flake { color: #bfe0f0; }
